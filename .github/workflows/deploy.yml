@@ -13,6 +13,7 @@ jobs:
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - run: npx eleventy
+        env: { PATH_PREFIX: /haydee-edition/ }  # à retirer quand le domaine haydee-edition.com pointera ici
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:
