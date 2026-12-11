@@ -11,6 +11,10 @@
     {
       "image": "/images/clementine-fort/01.jpg",
       "artiste": "src/artistes/clementine-fort.md"
+    },
+    {
+      "image": "/images/Haydee_Shoot13523.jpg",
+      "artiste": "src/artistes/jeanne-tresvaux-du-fraval.md"
     }
   ],
   "categories": [
