@@ -13,7 +13,7 @@ layout: base.njk
     </div>
   </div>
   <div class="gallery">
-    {%- for i in images %}<figure data-full="{{ i | url }}"><img loading="lazy" src="{{ i | url }}" alt="{{ nom }}"></figure>{% endfor -%}
+    {%- for i in images %}<figure data-full="{{ i | url }}"><img src="{{ i | url }}" alt="{{ nom }}"></figure>{% endfor -%}
     {%- for v in videos %}<figure><video src="{{ v | url }}" autoplay muted loop playsinline></video></figure>{% endfor -%}
   </div>
   {%- set prev = list | voisin(page.url, -1) -%}
