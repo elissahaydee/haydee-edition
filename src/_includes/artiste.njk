@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+{%- set list = collections.artistes -%}
+{%- for a in list %}{% if a.url == page.url %}{% set idx = loop.index0 %}{% endif %}{% endfor -%}
+<article class="artist wrap">
+  <div class="head">
+    {% if portrait %}<img class="portrait" src="{{ portrait | url }}" alt="Portrait de {{ nom }}">{% endif %}
+    <div class="txt">
+      <p class="kicker">{{ categorie | cap }}</p>
+      <h1>{{ nom }}</h1>
+      {{ content | safe }}
+      {% if oeuvres and oeuvres.length %}<div class="works"><h4>Éditions Haydée</h4><p>{{ oeuvres | join(", ") }}</p>{% if details %}<p class="det">{{ details }}</p>{% endif %}</div>{% endif %}
+    </div>
+  </div>
+  <div class="gallery">
+    {%- for i in images %}<figure data-full="{{ i | url }}"><img loading="lazy" src="{{ i | url }}" alt="{{ nom }}"></figure>{% endfor -%}
+    {%- for v in videos %}<figure><video src="{{ v | url }}" autoplay muted loop playsinline></video></figure>{% endfor -%}
+  </div>
+  {%- set prev = list[idx - 1] if idx > 0 else list | last -%}
+  {%- set next = list[idx + 1] if idx + 1 < list.length else list | first %}
+  <nav class="pn"><a href="{{ prev.url | url }}">← {{ prev.data.nom }}</a><a href="{{ next.url | url }}">{{ next.data.nom }} →</a></nav>
+</article>

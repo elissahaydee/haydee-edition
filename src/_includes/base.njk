@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if nom %}{{ nom }} — Haydée{% elif titre %}{{ titre }} — Haydée{% else %}{{ site.titre }}{% endif %}</title>
+<meta name="description" content="Haydée — éditions limitées d’art contemporain. Galerie et maison d’édition.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/style.css' | url }}">
+<link rel="icon" href="{{ '/images/logo.png' | url }}">
+</head><body>
+<header class="top">
+  <a class="logo" href="{{ '/' | url }}"><img src="{{ '/images/logo.png' | url }}" alt="Haydée"></a>
+  <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span></button>
+  <nav><ul>
+    <li class="dd"><a href="{{ '/#artistes' | url }}">Artistes</a><ul>
+      {%- for a in collections.artistes %}<li><a href="{{ a.url | url }}">{{ a.data.nom }}</a></li>{% endfor %}</ul></li>
+    <li class="dd"><a href="{{ '/oeuvres/' | url }}">Œuvres</a><ul><li><a href="{{ '/oeuvres/' | url }}">Toutes</a></li>
+      {%- for c in site.categories %}<li><a href="{{ '/oeuvres/' | url }}#{{ c | slug2 }}">{{ c | cap }}</a></li>{% endfor %}</ul></li>
+    <li><a href="{{ '/la-collectionneuse/' | url }}">La Collectionneuse</a></li>
+  </ul></nav>
+</header>
+<main>{{ content | safe }}</main>
+<footer>
+  <img src="{{ '/images/logo.png' | url }}" alt="" class="flogo">
+  <p>Éditions limitées d’art contemporain</p>
+  <p><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:{{ site.email }}">Contact</a></p>
+</footer>
+<div class="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+<script>
+document.querySelectorAll('[data-full]').forEach(el=>el.addEventListener('click',()=>{
+  const lb=document.querySelector('.lb');lb.querySelector('img').src=el.dataset.full;lb.classList.add('on');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lb').classList.remove('on')});
+</script>
+</body></html>

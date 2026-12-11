@@ -1,0 +1,18 @@
+---
+layout: base.njk
+titre: Œuvres
+permalink: /oeuvres/
+---
+<section class="wrap"><h1 class="center">Œuvres</h1>
+<div class="filters"><button data-f="">Toutes</button>{% for c in site.categories %}<button data-f="{{ c | slug2 }}">{{ c | cap }}</button>{% endfor %}</div>
+<div class="masonry">
+{%- for a in collections.artistes %}{% for i in a.data.images %}
+  <a class="tile" data-cat="{{ a.data.categorie | slug2 }}" href="{{ a.url | url }}"><img loading="lazy" src="{{ i | url }}" alt=""><span>{{ a.data.nom }}</span></a>
+{%- endfor %}{% endfor %}
+</div></section>
+<script>
+function f(c){document.querySelectorAll('.tile').forEach(t=>t.hidden=!!c&&t.dataset.cat!==c);
+document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===c))}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.f?'#'+b.dataset.f:location.pathname);f(b.dataset.f)});
+window.addEventListener('hashchange',()=>f(decodeURI(location.hash.slice(1))));f(decodeURI(location.hash.slice(1)));
+</script>

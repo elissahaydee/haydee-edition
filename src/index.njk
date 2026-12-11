@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+<section class="hero">
+{%- for s in site.diaporama %}{% for a in collections.artistes %}{% if a.fileSlug == s and a.data.images.length %}
+  <a class="slide" href="{{ a.url | url }}" style="background-image:url('{{ a.data.images[0] | url }}')"><span>{{ a.data.nom }}</span></a>
+{%- endif %}{% endfor %}{% endfor %}
+<div class="dots"></div></section>
+<section class="intro"><p>{{ site.intro }}</p><a class="btn" href="{{ '/la-collectionneuse/' | url }}">La Collectionneuse</a></section>
+<section id="artistes" class="wrap"><h2>Artistes</h2><div class="grid">
+{%- for a in collections.artistes %}
+  <a class="card" href="{{ a.url | url }}"><div class="ph"><img loading="lazy" src="{{ a.data.images[0] | url }}" alt=""></div><h3>{{ a.data.nom }}</h3><p>{{ a.data.categorie | cap }}</p></a>
+{%- endfor %}
+</div></section>
+<script>
+(()=>{const s=[...document.querySelectorAll('.slide')],d=document.querySelector('.dots');if(!s.length)return;let i=0;
+s.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Image '+(k+1));b.onclick=()=>go(k);d.append(b)});
+function go(k){s[i].classList.remove('on');d.children[i].classList.remove('on');i=k;s[i].classList.add('on');d.children[i].classList.add('on')}
+go(0);setInterval(()=>go((i+1)%s.length),5000)})();
+</script>
