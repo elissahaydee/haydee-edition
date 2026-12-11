@@ -50,5 +50,15 @@ content:
       - { name: intro, label: Texte d’accueil, type: text }
       - { name: instagram, label: Lien Instagram, type: string }
       - { name: email, label: Email de contact, type: string }
-      - { name: diaporama, label: Diaporama d’accueil (identifiants d’artistes, ex. vincent-loiret), type: string, list: true }
+      - name: diaporama
+        label: Diaporama d’accueil
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image, required: true }
+          - name: artiste
+            label: Artiste (lien au clic)
+            type: reference
+            options: { collection: artistes, value: "{path}", label: "{fields.nom}" }
+          - { name: legende, label: Légende (facultatif, sinon le nom de l’artiste), type: string }
       - { name: categories, label: Catégories, type: string, list: true }

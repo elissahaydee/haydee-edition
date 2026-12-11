@@ -4,8 +4,14 @@
   "instagram": "https://www.instagram.com/haydee_edition/",
   "email": "contact@haydee-edition.com",
   "diaporama": [
-    "mimimotto",
-    "clementine-fort"
+    {
+      "image": "/images/mimimotto/01.jpg",
+      "artiste": "src/artistes/mimimotto.md"
+    },
+    {
+      "image": "/images/clementine-fort/01.jpg",
+      "artiste": "src/artistes/clementine-fort.md"
+    }
   ],
   "categories": [
     "céramique",

@@ -2,9 +2,9 @@
 layout: base.njk
 ---
 <section class="hero">
-{%- for s in site.diaporama %}{% for a in collections.artistes %}{% if a.fileSlug == s and a.data.images.length %}
-  <a class="slide" href="{{ a.url | url }}" style="background-image:url('{{ a.data.images[0] | url }}')"><span>{{ a.data.nom }}</span></a>
-{%- endif %}{% endfor %}{% endfor %}
+{%- for d in site.diaporama %}{% set art = null %}{% for a in collections.artistes %}{% if d.artiste and a.inputPath.endsWith(d.artiste) %}{% set art = a %}{% endif %}{% endfor %}
+  <a class="slide" {% if art %}href="{{ art.url | url }}"{% endif %} style="background-image:url('{{ d.image | url }}')">{% if d.legende or art %}<span>{{ d.legende or art.data.nom }}</span>{% endif %}</a>
+{%- endfor %}
 <div class="dots"></div></section>
 <section class="intro"><p>{{ site.intro }}</p><a class="btn" href="{{ '/la-collectionneuse/' | url }}">La Collectionneuse</a></section>
 <section id="artistes" class="wrap"><h2>Artistes</h2><div class="grid">
